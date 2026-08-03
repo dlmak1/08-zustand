@@ -4,10 +4,10 @@ import { useState } from "react";
 import css from "./SearchBox.module.css";
 
 interface SearchBoxProps {
-  debounced: (value: string) => void;
+  onSearchChange: (value: string) => void;
 }
 
-export default function SearchBox({ debounced }: SearchBoxProps) {
+export default function SearchBox({ onSearchChange }: SearchBoxProps) {
   const [value, setValue] = useState("");
 
   return (
@@ -18,7 +18,7 @@ export default function SearchBox({ debounced }: SearchBoxProps) {
       value={value}
       onChange={(e) => {
         setValue(e.target.value);
-        debounced(e.target.value);
+        onSearchChange(e.target.value);
       }}
     />
   );

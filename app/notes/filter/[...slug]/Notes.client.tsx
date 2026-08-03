@@ -28,7 +28,7 @@ export default function NotesClient({ tag }: NotesClientProps) {
     refetchOnMount: false,
   });
 
-  const debounced = useDebouncedCallback((value: string) => {
+  const handleSearchChange = useDebouncedCallback((value: string) => {
     setSearch(value);
     setPage(1);
   }, 1000);
@@ -36,7 +36,7 @@ export default function NotesClient({ tag }: NotesClientProps) {
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
-        <SearchBox debounced={debounced} />
+        <SearchBox onSearchChange={handleSearchChange} />
 
         {data && data.totalPages > 1 && (
           <Pagination
