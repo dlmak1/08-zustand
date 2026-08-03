@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Roboto } from "next/font/google";
+import { Toaster } from "react-hot-toast";
 import Header from "@/components/Header/Header";
 import Footer from "@/components/Footer/Footer";
 import TanStackProvider from "@/components/TanStackProvider/TanStackProvider";
@@ -47,6 +48,7 @@ export default function RootLayout({
           <div className="page-content">{children}</div>
           {modal}
           <Footer />
+          <Toaster />
         </TanStackProvider>
       </body>
     </html>

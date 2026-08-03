@@ -1,15 +1,13 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
 import { keepPreviousData, useQuery } from "@tanstack/react-query";
-import { Toaster } from "react-hot-toast";
 import { useDebouncedCallback } from "use-debounce";
 import { fetchNotes } from "@/lib/api";
 import SearchBox from "@/components/SearchBox/SearchBox";
 import Pagination from "@/components/Pagination/Pagination";
 import NoteList from "@/components/NoteList/NoteList";
-import Modal from "@/components/Modal/Modal";
-import NoteForm from "@/components/NoteForm/NoteForm";
 import Loader from "@/components/Loader/Loader";
 import css from "./Notes.module.css";
 
@@ -20,7 +18,6 @@ interface NotesClientProps {
 export default function NotesClient({ tag }: NotesClientProps) {
   const [search, setSearch] = useState("");
   const [page, setPage] = useState(1);
-  const [isOpen, setIsOpen] = useState(false);
 
   const requestTag = tag === "all" ? undefined : tag;
 
@@ -36,10 +33,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
     setPage(1);
   }, 1000);
 
-  function handleOnClose() {
-    setIsOpen(false);
-  }
-
   return (
     <div className={css.app}>
       <header className={css.toolbar}>
@@ -53,9 +46,9 @@ export default function NotesClient({ tag }: NotesClientProps) {
           />
         )}
 
-        <button className={css.button} onClick={() => setIsOpen(true)}>
+        <Link href="/notes/action/create" className={css.button}>
           Create note +
-        </button>
+        </Link>
       </header>
 
       {isFetching && <Loader />}
@@ -65,14 +58,6 @@ export default function NotesClient({ tag }: NotesClientProps) {
       )}
 
       {data && data.notes.length > 0 && <NoteList notes={data.notes} />}
-
-      {isOpen && (
-        <Modal onClose={handleOnClose}>
-          <NoteForm onCancel={handleOnClose} />
-        </Modal>
-      )}
-
-      <Toaster />
     </div>
   );
 }
